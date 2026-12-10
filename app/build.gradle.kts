@@ -1,13 +1,10 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
-    alias(libs.plugins.ktlint.plugin)
     id("com.android.application")
     id("com.google.android.gms.oss-licenses-plugin")
     id("com.google.dagger.hilt.android")
-    id("kotlin-android")
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.ksp.gradle.plugin)
+    alias(libs.plugins.ktlint.plugin)
     alias(libs.plugins.screenshot)
 }
 
@@ -44,12 +41,6 @@ android {
         unitTests {
             isIncludeAndroidResources = true
         }
-    }
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
