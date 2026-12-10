@@ -10,7 +10,11 @@ plugins {
 
 @Suppress("UnstableApiUsage")
 android {
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     buildFeatures {
         buildConfig = true
         compose = true
@@ -31,7 +35,7 @@ android {
     defaultConfig {
         applicationId = "com.vitantonio.nagauzzi.unusedappfinder"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
