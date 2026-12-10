@@ -16,7 +16,6 @@ android {
         }
     }
     buildFeatures {
-        buildConfig = true
         compose = true
     }
     buildTypes {
@@ -28,9 +27,6 @@ android {
     compileOptions {
         sourceCompatibility(JavaVersion.VERSION_17)
         targetCompatibility(JavaVersion.VERSION_17)
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.15"
     }
     defaultConfig {
         applicationId = "com.vitantonio.nagauzzi.unusedappfinder"
@@ -50,7 +46,6 @@ android {
 
 dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
-    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
     implementation(libs.bundles.accompanist)
     implementation(libs.androidx.activity.compose)
     implementation(libs.bundles.compose)
@@ -58,7 +53,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewModel.compose)
     implementation(libs.gms.play.services.oss.licenses)
     implementation(libs.hilt.android)
-    implementation(libs.kotlin.stdlib)
     ksp(libs.hilt.compiler)
     screenshotTestImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.androidx.compose.ui.test.junit4)
