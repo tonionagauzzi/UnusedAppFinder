@@ -1,6 +1,7 @@
 package com.vitantonio.nagauzzi.unusedappfinder.view.composable
 
 import android.content.Intent
+import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.Image
@@ -19,8 +20,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import com.vitantonio.nagauzzi.unusedappfinder.R
@@ -97,10 +100,14 @@ fun UnusedAppStatelessList(
 @Preview(showBackground = true)
 @Composable
 fun PreviewUnusedAppList() {
-    val context = LocalContext.current
+    val icon: Drawable? = ResourcesCompat.getDrawable(
+        LocalResources.current,
+        R.drawable.ic_launcher_foreground,
+        LocalContext.current.theme
+    )
     UnusedAppListTheme {
         UnusedAppStatelessList(
-            appUsageList = AppUsageUiModel.dummyList(context.getDrawable(R.drawable.ic_launcher_foreground)),
+            appUsageList = AppUsageUiModel.dummyList(icon),
             onColumnClicked = {}
         )
     }

@@ -1,17 +1,17 @@
 [versions]
 accompanist = "0.37.3"
-androidGradlePlugin = "8.13.2"
+androidGradlePlugin = "9.5.3"
 androidxActivity = "1.13.0"
-androidxCompose = "1.11.4"
-androidxCore = "1.18.0"
-androidxLifecycle = "2.10.0"
-androidxMaterial3 = "1.4.0"
+androidxCompose = "1.13.1"
+androidxCore = "1.19.1"
+androidxLifecycle = "2.11.1"
+androidxMaterial3 = "1.5.0"
 androidxTestRunner = "1.7.0"
-gms = "17.5.2"
+gms = "17.5.3"
 gmsPlugin = "0.13.0"
-hilt = "2.58"
+hilt = "2.61"
 junit4 = "4.13.2"
-kotlin = "2.3.21"
+kotlin = "2.4.21"
 kotlinxCoroutines = "1.11.0"
 ksp = "2.3.15"
 ktlint-plugin = "15.0.0"
@@ -36,8 +36,6 @@ gms-play-services-oss-licenses-plugin = { group = "com.google.android.gms", name
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
 junit4 = { group = "junit", name = "junit", version.ref = "junit4" }
-kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
-kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib-jdk8", version.ref = "kotlin" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 
