@@ -1,6 +1,7 @@
 package com.vitantonio.nagauzzi.unusedappfinder.view.composable
 
 import android.content.Intent
+import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.Image
@@ -99,7 +100,7 @@ fun UnusedAppStatelessList(
 @Preview(showBackground = true)
 @Composable
 fun PreviewUnusedAppList() {
-    val icon = ResourcesCompat.getDrawable(
+    val icon: Drawable? = ResourcesCompat.getDrawable(
         LocalResources.current,
         R.drawable.ic_launcher_foreground,
         LocalContext.current.theme
