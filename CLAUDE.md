@@ -14,8 +14,8 @@ Generate code, corrections, and refactorings that comply with the basic principl
 ### Testing
 - `./gradlew test` - Run all unit tests
 - `./gradlew testDebugUnitTest` - Run unit tests for debug variant
-- `./gradlew validateDebugScreenshotTest` - Run screenshot tests for debug build
-- `./gradlew updateDebugScreenshotTest` - Update screenshot test references
+- `./gradlew validateDebugScreenshotTest` - Compare screenshots with the references in `app/src/screenshotTestDebug/reference`
+- `./gradlew updateDebugScreenshotTest` - Update the references locally (do not commit them; run the `Update Screenshot` workflow on the branch so that they are rendered on the same OS as CI)
 
 ### Code Quality
 - `./gradlew ktlintCheck` - Run ktlint checks on all Kotlin sources
@@ -61,7 +61,7 @@ This project follows Clean Architecture principles with MVVM pattern:
 - **Testing**:
   - Unit tests with JUnit Jupiter
   - Compose UI tests with androidx.compose.ui.test, on JUnit Jupiter and Robolectric
-  - Screenshot tests with Android Compose Testing
+  - Screenshot tests with Compose Preview Screenshot Testing, which runs the previews annotated with `@PreviewTest` in `app/src/screenshotTest`
 - **Code Quality**: ktlint for Kotlin code formatting and style checks
 
 ### Coding Conventions
