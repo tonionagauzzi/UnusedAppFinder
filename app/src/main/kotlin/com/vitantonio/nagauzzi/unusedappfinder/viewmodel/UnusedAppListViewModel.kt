@@ -35,7 +35,7 @@ class UnusedAppListViewModel
                 viewModelScope.launch {
                     mutableIsReloading.value = true
                     val result = getFilteredAndSortedAppUsages()
-                    // 端末への問い合わせは途中で止まらず、取り消した後に別の例外で終わることもあるため
+                    // 取り消された読み込みの結果で、新しい読み込みの状態を上書きしない
                     ensureActive()
                     result.onSuccess { appUsageList ->
                         mutableRequestingPermission.value = false
