@@ -1,8 +1,10 @@
 package com.vitantonio.nagauzzi.unusedappfinder.usecase
 
 import com.vitantonio.nagauzzi.unusedappfinder.model.AppUsage
+import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.CancelledAppUsageRepository
 import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.ErrorAppUsageRepository
 import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.MockAppUsageRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -34,5 +36,18 @@ class GetFilteredAndSortedAppUsagesTest {
 
         // Then
         assertTrue(result.exceptionOrNull() is IllegalStateException)
+    }
+
+    @Test
+    @DisplayName("アプリの一覧の取得が取り消されたとき、呼び出せば、失敗の結果にならずに取り消しの例外が投げられる")
+    fun rethrowsCancellationException() = runTest {
+        // Given
+        val getFilteredAndSortedAppUsages = GetFilteredAndSortedAppUsages(CancelledAppUsageRepository())
+
+        // When
+        val exception = runCatching { getFilteredAndSortedAppUsages() }.exceptionOrNull()
+
+        // Then
+        assertTrue(exception is CancellationException)
     }
 }
