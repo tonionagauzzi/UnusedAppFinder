@@ -14,8 +14,7 @@ Generate code, corrections, and refactorings that comply with the basic principl
 ### Testing
 - `./gradlew test` - Run all unit tests
 - `./gradlew testDebugUnitTest` - Run unit tests for debug variant
-- `./gradlew connectedAndroidTest` - Run instrumentation tests on connected devices
-- `./gradlew testDebugScreenshotTest` - Run screenshot tests for debug build
+- `./gradlew validateDebugScreenshotTest` - Run screenshot tests for debug build
 - `./gradlew updateDebugScreenshotTest` - Update screenshot test references
 
 ### Code Quality
@@ -48,7 +47,7 @@ This project follows Clean Architecture principles with MVVM pattern:
   - Material 3 design with custom theme
 
 - **Domain Layer**
-  - `usecase/`: Business logic encapsulation (e.g., GetAppUsages)
+  - `usecase/`: Business logic encapsulation (e.g., GetFilteredAndSortedAppUsages)
   - Domain models in `model/` package
 
 - **Data Layer**

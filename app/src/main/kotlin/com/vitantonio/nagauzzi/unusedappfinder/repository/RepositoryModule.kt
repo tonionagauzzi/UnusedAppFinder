@@ -14,10 +14,4 @@ abstract class RepositoryModule {
     abstract fun bindAppUsageRepository(
         appUsageRepositoryImpl: AppUsageRepositoryImpl,
     ): AppUsageRepository
-
-    @Binds
-    @Singleton
-    abstract fun bindPackageNameRepository(
-        packageNameRepositoryImpl: PackageNameRepositoryImpl,
-    ): PackageNameRepository
 }

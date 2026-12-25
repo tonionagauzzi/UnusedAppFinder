@@ -16,6 +16,11 @@ import javax.inject.Inject
 
 private const val VALID_TIMESTAMP_THRESHOLD = 946652400000L // 2000/01/01 00:00:00
 
+private data class PackageUsage(
+    val packageName: String,
+    val lastUsedTime: Long,
+)
+
 interface AppUsageRepository {
     fun get(): List<AppUsage>
 }
@@ -26,19 +31,13 @@ class AppUsageRepositoryImpl
         @param:ApplicationContext private val context: Context,
     ) : AppUsageRepository {
         override fun get(): List<AppUsage> {
-            val usageStats = getUsageStats()
+            val packageUsages = getPackageUsages()
             val installedApps = getInstalledApps()
-            return createAppUsageList(installedApps, usageStats)
+            return createAppUsageList(installedApps, packageUsages)
         }
 
-        private data class PackageUsageStats(
-            val packageName: String,
-            val lastUsedTime: Long,
-        )
-
-        private fun getUsageStats(): List<PackageUsageStats> {
-            val usageStatsManager =
-                context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
+        private fun getPackageUsages(): Map<String, PackageUsage> {
+            val usageStatsManager = context.getSystemService(UsageStatsManager::class.java)
             val today = Instant.now()
             val to = today.resetTimeToEndOfDay()
             val from = today.minusMonths(5)
@@ -56,36 +55,32 @@ class AppUsageRepositoryImpl
             return queryUsageStats
                 .filter { it.lastTimeUsed >= VALID_TIMESTAMP_THRESHOLD }
                 .groupBy { it.packageName }
-                .map { (packageName, stats) ->
-                    PackageUsageStats(
-                        packageName = packageName,
-                        lastUsedTime = stats.maxOf { it.lastTimeUsed }
-                    )
+                .mapValues { (packageName, stats) ->
+                    PackageUsage(packageName, stats.maxOf { it.lastTimeUsed })
                 }
         }
 
         private fun getInstalledApps(): List<ResolveInfo> {
             val packageManager = context.packageManager
-            val mainIntent = Intent(Intent.ACTION_MAIN, null)
-            mainIntent.addCategory(Intent.CATEGORY_LAUNCHER)
+            val mainIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
             return packageManager.queryIntentActivities(mainIntent, 0)
+                .filter { it.activityInfo.packageName != context.packageName }
         }
 
         private fun createAppUsageList(
             installedApps: List<ResolveInfo>,
-            usageStats: List<PackageUsageStats>,
+            packageUsages: Map<String, PackageUsage>,
         ): List<AppUsage> {
             val packageManager = context.packageManager
             return installedApps.map { resolveInfo ->
                 AppUsage(
                     name = resolveInfo.loadLabel(packageManager).toString(),
                     packageName = resolveInfo.activityInfo.packageName,
-                    activityName = resolveInfo.activityInfo.name,
                     installedTime = packageManager.getPackageInfo(
                         resolveInfo.activityInfo.packageName,
                         0
                     ).firstInstallTime,
-                    lastUsedTime = usageStats.find { it.packageName == resolveInfo.activityInfo.packageName }?.lastUsedTime ?: 0,
+                    lastUsedTime = packageUsages[resolveInfo.activityInfo.packageName]?.lastUsedTime ?: 0,
                     enableUninstall = resolveInfo.activityInfo.applicationInfo.isUserApp()
                 )
             }

@@ -4,7 +4,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.vitantonio.nagauzzi.unusedappfinder.model.AppUsage
 import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.ErrorAppUsageRepository
 import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.MockAppUsageRepository
-import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.MockPackageNameRepository
 import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.ProhibitedAppUsageRepository
 import com.vitantonio.nagauzzi.unusedappfinder.usecase.GetFilteredAndSortedAppUsages
 import kotlinx.coroutines.flow.first
@@ -22,8 +21,7 @@ class UnusedAppListViewModelTest {
         // Initialize
         val viewModel = UnusedAppListViewModel(
             GetFilteredAndSortedAppUsages(
-                MockAppUsageRepository(),
-                MockPackageNameRepository()
+                MockAppUsageRepository()
             )
         )
 
@@ -43,8 +41,7 @@ class UnusedAppListViewModelTest {
         // Initialize
         val viewModel = UnusedAppListViewModel(
             GetFilteredAndSortedAppUsages(
-                ProhibitedAppUsageRepository(),
-                MockPackageNameRepository()
+                ProhibitedAppUsageRepository()
             )
         )
 
@@ -61,8 +58,7 @@ class UnusedAppListViewModelTest {
         // Initialize
         val viewModel = UnusedAppListViewModel(
             GetFilteredAndSortedAppUsages(
-                ErrorAppUsageRepository(),
-                MockPackageNameRepository()
+                ErrorAppUsageRepository()
             )
         )
 
@@ -79,8 +75,7 @@ class UnusedAppListViewModelTest {
         // Initialize
         val viewModel = UnusedAppListViewModel(
             GetFilteredAndSortedAppUsages(
-                MockAppUsageRepository(),
-                MockPackageNameRepository()
+                MockAppUsageRepository()
             )
         )
 

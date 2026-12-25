@@ -1,7 +1,7 @@
 plugins {
-    id("com.android.application")
-    id("com.google.android.gms.oss-licenses-plugin")
-    id("com.google.dagger.hilt.android")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.gms.oss.licenses)
+    alias(libs.plugins.hilt)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.ksp.gradle.plugin)
     alias(libs.plugins.ktlint.plugin)
@@ -10,6 +10,7 @@ plugins {
 
 @Suppress("UnstableApiUsage")
 android {
+    namespace = "com.vitantonio.nagauzzi.unusedappfinder"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
@@ -34,7 +35,6 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     experimentalProperties["android.experimental.enableScreenshotTest"] = true
     testOptions {
@@ -45,8 +45,9 @@ android {
 }
 
 dependencies {
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
-    implementation(libs.bundles.accompanist)
+    implementation(libs.accompanist.drawablepainter)
     implementation(libs.androidx.activity.compose)
     implementation(libs.bundles.compose)
     implementation(libs.androidx.core.ktx)
@@ -59,13 +60,6 @@ dependencies {
     testImplementation(libs.junit4)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
-    androidTestImplementation(libs.androidx.test.runner)
-    androidTestImplementation(libs.kotlinx.coroutines.test)
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-    implementation(libs.androidx.compose.ui.test.manifest)
-}
-android {
-    namespace = "com.vitantonio.nagauzzi.unusedappfinder"
 }
 
 tasks.withType<Test> {

@@ -2,7 +2,6 @@ package com.vitantonio.nagauzzi.unusedappfinder.view.composable
 
 import android.content.Intent
 import android.graphics.drawable.Drawable
-import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -24,6 +23,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.net.toUri
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import com.vitantonio.nagauzzi.unusedappfinder.R
@@ -50,10 +50,7 @@ fun UnusedAppList(
         appUsageList = appUsageUiModelList,
         onColumnClicked = { packageName ->
             context.startActivity(
-                Intent().apply {
-                    action = Settings.ACTION_APPLICATION_DETAILS_SETTINGS
-                    data = Uri.parse("package:$packageName")
-                }
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri())
             )
         }
     )

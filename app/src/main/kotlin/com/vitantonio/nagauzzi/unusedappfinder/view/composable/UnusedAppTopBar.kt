@@ -28,7 +28,7 @@ fun UnusedAppTopBar(
         modifier = modifier,
         actions = {
             IconButton(onClick = toggleIsMenuExpanded) {
-                Box(modifier = Modifier.weight(1f)) {
+                Box {
                     Icon(
                         painter = painterResource(R.drawable.more_vert),
                         contentDescription = "Edit text"

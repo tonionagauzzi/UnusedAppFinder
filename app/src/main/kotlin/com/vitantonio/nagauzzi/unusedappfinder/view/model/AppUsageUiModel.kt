@@ -7,25 +7,12 @@ import com.vitantonio.nagauzzi.unusedappfinder.model.AppUsage
 data class AppUsageUiModel(
     val name: String,
     val packageName: String,
-    val activityName: String,
     val icon: Drawable?,
     val installedTime: Long,
     val lastUsedTime: Long,
-    val enableUninstall: Boolean,
 ) {
     companion object {
-        fun dummyList(icon: Drawable? = null) =
-            AppUsage.dummyList().map { appUsage ->
-                AppUsageUiModel(
-                    name = appUsage.name,
-                    packageName = appUsage.packageName,
-                    activityName = appUsage.activityName,
-                    icon = icon,
-                    installedTime = appUsage.installedTime,
-                    lastUsedTime = appUsage.lastUsedTime,
-                    enableUninstall = appUsage.enableUninstall
-                )
-            }
+        fun dummyList(icon: Drawable? = null) = AppUsage.dummyList().map { it.toUiModel(icon) }
     }
 }
 
@@ -34,13 +21,13 @@ fun AppUsage.toUiModel(context: Context): AppUsageUiModel {
     val icon = runCatching {
         packageManager.getApplicationIcon(packageName)
     }.getOrNull()
-    return AppUsageUiModel(
-        name = name,
-        packageName = packageName,
-        activityName = activityName,
-        icon = icon,
-        installedTime = installedTime,
-        lastUsedTime = lastUsedTime,
-        enableUninstall = enableUninstall
-    )
+    return toUiModel(icon)
 }
+
+fun AppUsage.toUiModel(icon: Drawable?): AppUsageUiModel = AppUsageUiModel(
+    name = name,
+    packageName = packageName,
+    icon = icon,
+    installedTime = installedTime,
+    lastUsedTime = lastUsedTime
+)
