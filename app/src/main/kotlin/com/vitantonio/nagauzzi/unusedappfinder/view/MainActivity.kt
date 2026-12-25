@@ -41,7 +41,10 @@ class MainActivity : ComponentActivity() {
                             unusedAppListViewModel.reload()
                         }
                     ) {
-                        UnusedAppRoot(modifier = Modifier.fillMaxSize())
+                        UnusedAppRoot(
+                            modifier = Modifier.fillMaxSize(),
+                            unusedAppListViewModel = unusedAppListViewModel
+                        )
                     }
                 }
             }
