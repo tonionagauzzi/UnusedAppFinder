@@ -7,6 +7,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -69,14 +70,14 @@ fun UnusedAppStatelessList(
     ) {
         items(appUsageList) { appUsage ->
             Column(
-                modifier = modifier.clickable {
-                    onColumnClicked(appUsage.packageName)
-                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onColumnClicked(appUsage.packageName) },
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 if (appUsage.icon != null) {
                     Image(
-                        modifier = modifier
+                        modifier = Modifier
                             .size(60.dp)
                             .padding(top = 8.dp, bottom = 4.dp),
                         contentDescription = appUsage.name,
@@ -84,7 +85,6 @@ fun UnusedAppStatelessList(
                     )
                 }
                 AppUsageTextGroup(
-                    modifier = modifier,
                     name = appUsage.name,
                     lastUsedTime = appUsage.lastUsedTime,
                     installedTime = appUsage.installedTime

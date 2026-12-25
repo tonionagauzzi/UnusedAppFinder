@@ -1,7 +1,6 @@
 package com.vitantonio.nagauzzi.unusedappfinder.view.composable
 
 import android.content.Context
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -24,7 +23,6 @@ class AppUsageTextGroupTest {
         // When
         composeTestRule.setContent {
             AppUsageTextGroup(
-                modifier = Modifier,
                 name = "AppName",
                 lastUsedTime = 1560000000000L, // 2019/06/08 22:20:00 (JST)
                 installedTime = 1550000000000L // 2019/02/13 04:33:20 (JST)
@@ -43,7 +41,6 @@ class AppUsageTextGroupTest {
         // When
         composeTestRule.setContent {
             AppUsageTextGroup(
-                modifier = Modifier,
                 name = "AppName",
                 lastUsedTime = 1560000000000L, // 2019/06/08 22:20:00 (JST)
                 installedTime = 1550000000000L // 2019/02/13 04:33:20 (JST)
@@ -64,7 +61,6 @@ class AppUsageTextGroupTest {
         // When
         composeTestRule.setContent {
             AppUsageTextGroup(
-                modifier = Modifier,
                 name = "AppName",
                 lastUsedTime = null,
                 installedTime = 1550000000000L

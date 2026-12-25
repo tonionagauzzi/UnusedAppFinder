@@ -3,7 +3,7 @@ package com.vitantonio.nagauzzi.unusedappfinder.view.composable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,49 +21,40 @@ import java.time.Instant
 
 @Composable
 fun AppUsageTextGroup(
-    modifier: Modifier,
     name: String,
     lastUsedTime: Long?,
     installedTime: Long,
 ) {
     AppUsageText(
-        modifier = modifier,
-        innerModifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
+        modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
         fontSize = 16.sp,
         text = name
     )
     AppUsageText(
-        modifier = modifier,
-        innerModifier = Modifier.padding(top = 2.dp),
+        modifier = Modifier.padding(top = 2.dp),
         text = stringResource(R.string.label_last_used_date) + stringResource(R.string.label_separator)
     )
     AppUsageText(
-        modifier = modifier,
         text = lastUsedTime?.let { formatDate(it) } ?: stringResource(R.string.label_unknown)
     )
     AppUsageText(
-        modifier = modifier,
-        innerModifier = Modifier.padding(top = 2.dp),
+        modifier = Modifier.padding(top = 2.dp),
         text = stringResource(R.string.label_installed_date) + stringResource(R.string.label_separator)
     )
     AppUsageText(
-        modifier = modifier,
-        innerModifier = Modifier.padding(bottom = 12.dp),
+        modifier = Modifier.padding(bottom = 12.dp),
         text = formatDate(installedTime)
     )
 }
 
 @Composable
 private fun AppUsageText(
-    modifier: Modifier,
-    innerModifier: Modifier = Modifier,
+    modifier: Modifier = Modifier,
     fontSize: TextUnit = 12.sp,
     text: String,
 ) {
     Text(
-        modifier = modifier
-            .width(128.dp)
-            .then(innerModifier),
+        modifier = modifier.widthIn(min = 128.dp),
         fontSize = fontSize,
         maxLines = 1,
         text = text,
@@ -84,7 +75,6 @@ fun PreviewAppUsageTextGroup() {
             verticalArrangement = Arrangement.Center
         ) {
             AppUsageTextGroup(
-                modifier = Modifier,
                 name = "name0",
                 installedTime = 0,
                 lastUsedTime = 0
