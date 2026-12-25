@@ -34,7 +34,6 @@ fun UnusedAppTopBar(
                         contentDescription = "Edit text"
                     )
                     UnusedAppDropdownMenu(
-                        modifier = modifier,
                         isMenuExpanded = isMenuExpanded,
                         onDismiss = toggleIsMenuExpanded
                     )

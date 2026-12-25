@@ -3,35 +3,32 @@ package com.vitantonio.nagauzzi.unusedappfinder.view.composable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.performClick
-import junit.framework.TestCase.assertEquals
-import org.junit.Rule
-import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import androidx.compose.ui.test.v2.runComposeUiTest
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.DisplayName
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.extension.ExtendWith
+import org.robolectric.junit.jupiter.RobolectricExtension
 
-@RunWith(RobolectricTestRunner::class)
+@ExtendWith(RobolectricExtension::class)
 class HowToPermitAppUsageTest {
-    @get:Rule
-    val composeTestRule = createComposeRule()
-
     @Test
-    fun test_HowToPermitAppUsage() {
-        // Input
+    @DisplayName("権限の案内が表示されているとき、ボタンを押せば、押したことが1回伝わる")
+    fun notifiesClickOnce() = runComposeUiTest {
+        // Given
         var clickCount = 0
-        composeTestRule.setContent {
+        setContent {
             HowToPermitAppUsage(onClick = { clickCount++ })
         }
+        val button = onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+        button.assertIsDisplayed()
 
-        // Check Output
-        val matcher = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
-        val node = composeTestRule.onNode(matcher = matcher)
-        node.assertIsDisplayed()
-        node.assertHasClickAction()
-        node.performClick()
+        // When
+        button.performClick()
+
+        // Then
         assertEquals(1, clickCount)
     }
 }

@@ -40,6 +40,9 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            all {
+                it.useJUnitPlatform()
+            }
         }
     }
 }
@@ -51,15 +54,19 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.bundles.compose)
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.viewModel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewModel)
     implementation(libs.gms.play.services.oss.licenses)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     screenshotTestImplementation(libs.androidx.compose.ui.tooling)
-    testImplementation(libs.androidx.compose.ui.test.junit4)
-    testImplementation(libs.junit4)
+    testImplementation(libs.androidx.compose.ui.test)
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
+    testImplementation(libs.robolectric.junit.platform)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 tasks.withType<Test> {

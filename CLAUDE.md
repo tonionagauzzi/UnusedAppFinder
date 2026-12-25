@@ -59,17 +59,20 @@ This project follows Clean Architecture principles with MVVM pattern:
 - **UI Framework**: 100% Jetpack Compose with Material 3
 - **Build System**: Gradle with Kotlin DSL (KTS) and Version Catalog
 - **Testing**:
-  - Unit tests with JUnit4, Robolectric
-  - Compose UI tests with androidx.compose.ui.test
+  - Unit tests with JUnit Jupiter
+  - Compose UI tests with androidx.compose.ui.test, on JUnit Jupiter and Robolectric
   - Screenshot tests with Android Compose Testing
 - **Code Quality**: ktlint for Kotlin code formatting and style checks
 
 ### Coding Conventions
-- Use English for code, Japanese for test method names and comments
-- Always declare types explicitly, avoid `any`
+- Use English for code, Japanese for test names and comments
+- Declare types explicitly when the initializer or body does not make them obvious; otherwise let the compiler infer them
 - Use PascalCase for classes, camelCase for variables/functions
 - Functions should be short (<20 instructions) with single purpose
 - Prefer Jetpack Compose over XML layouts for new UI
 - Follow SOLID principles and prefer composition over inheritance
 - Use data classes for data structures
-- Write tests following Given-When-Then convention
+- Write all tests with JUnit Jupiter: a Japanese sentence in `@DisplayName`, an English camelCase method name
+- Use `RobolectricExtension` for tests that need Robolectric
+- Phrase Japanese test names as 「〜のとき、〜すれば、〜になる」, leaving out 「〜のとき」 when there is no precondition
+- Separate every test body with `// Given`, `// When` and `// Then`, starting from `// When` when nothing is given, and put supplementary comments on their own line

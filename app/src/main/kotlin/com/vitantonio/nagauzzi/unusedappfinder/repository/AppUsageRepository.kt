@@ -11,6 +11,8 @@ import com.vitantonio.nagauzzi.unusedappfinder.extension.resetTimeToEndOfDay
 import com.vitantonio.nagauzzi.unusedappfinder.extension.resetTimeToStartOfDay
 import com.vitantonio.nagauzzi.unusedappfinder.model.AppUsage
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.time.Instant
 import javax.inject.Inject
 
@@ -22,7 +24,7 @@ private data class PackageUsage(
 )
 
 interface AppUsageRepository {
-    fun get(): List<AppUsage>
+    suspend fun get(): List<AppUsage>
 }
 
 class AppUsageRepositoryImpl
@@ -30,10 +32,10 @@ class AppUsageRepositoryImpl
     constructor(
         @param:ApplicationContext private val context: Context,
     ) : AppUsageRepository {
-        override fun get(): List<AppUsage> {
+        override suspend fun get(): List<AppUsage> = withContext(Dispatchers.IO) {
             val packageUsages = getPackageUsages()
             val installedApps = getInstalledApps()
-            return createAppUsageList(installedApps, packageUsages)
+            createAppUsageList(installedApps, packageUsages)
         }
 
         private fun getPackageUsages(): Map<String, PackageUsage> {
@@ -80,7 +82,7 @@ class AppUsageRepositoryImpl
                         resolveInfo.activityInfo.packageName,
                         0
                     ).firstInstallTime,
-                    lastUsedTime = packageUsages[resolveInfo.activityInfo.packageName]?.lastUsedTime ?: 0,
+                    lastUsedTime = packageUsages[resolveInfo.activityInfo.packageName]?.lastUsedTime,
                     enableUninstall = resolveInfo.activityInfo.applicationInfo.isUserApp()
                 )
             }

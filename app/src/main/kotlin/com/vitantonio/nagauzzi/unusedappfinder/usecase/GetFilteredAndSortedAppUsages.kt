@@ -2,6 +2,7 @@ package com.vitantonio.nagauzzi.unusedappfinder.usecase
 
 import com.vitantonio.nagauzzi.unusedappfinder.model.AppUsage
 import com.vitantonio.nagauzzi.unusedappfinder.repository.AppUsageRepository
+import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 
 class GetFilteredAndSortedAppUsages
@@ -9,12 +10,12 @@ class GetFilteredAndSortedAppUsages
     constructor(
         private val appUsageRepository: AppUsageRepository,
     ) {
-        operator fun invoke(): Result<List<AppUsage>> =
+        suspend operator fun invoke(): Result<List<AppUsage>> =
             runCatching {
                 appUsageRepository.get()
                     .filter { appUsage -> appUsage.enableUninstall }
-                    .sortedByDescending { appUsage ->
-                        if (appUsage.lastUsedTime > 0) appUsage.lastUsedTime else appUsage.installedTime
-                    }
+                    .sortedByDescending { appUsage -> appUsage.lastUsedTime ?: appUsage.installedTime }
+            }.onFailure { exception ->
+                if (exception is CancellationException) throw exception
             }
     }

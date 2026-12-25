@@ -9,7 +9,7 @@ data class AppUsageUiModel(
     val packageName: String,
     val icon: Drawable?,
     val installedTime: Long,
-    val lastUsedTime: Long,
+    val lastUsedTime: Long?,
 ) {
     companion object {
         fun dummyList(icon: Drawable? = null) = AppUsage.dummyList().map { it.toUiModel(icon) }
