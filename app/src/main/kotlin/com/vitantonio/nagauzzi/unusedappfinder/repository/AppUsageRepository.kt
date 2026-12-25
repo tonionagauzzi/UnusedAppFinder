@@ -68,7 +68,6 @@ class AppUsageRepositoryImpl
                 AppUsage(
                     name = resolveInfo.loadLabel(packageManager).toString(),
                     packageName = resolveInfo.activityInfo.packageName,
-                    activityName = resolveInfo.activityInfo.name,
                     installedTime = packageManager.getPackageInfo(
                         resolveInfo.activityInfo.packageName,
                         0
