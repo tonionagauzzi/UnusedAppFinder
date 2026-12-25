@@ -9,9 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.DpOffset
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.PopupProperties
 import androidx.core.net.toUri
 import com.google.android.gms.oss.licenses.v2.OssLicensesMenuActivity
 import com.vitantonio.nagauzzi.unusedappfinder.R
@@ -36,8 +33,6 @@ fun UnusedAppDropdownMenu(
         expanded = isMenuExpanded,
         onDismissRequest = onDismiss,
         modifier = modifier,
-        offset = DpOffset(0.dp, 0.dp),
-        properties = PopupProperties(focusable = true),
         content = {
             DropdownMenuItem(
                 onClick = {

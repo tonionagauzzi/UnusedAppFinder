@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -36,10 +35,7 @@ fun HowToPermitAppUsage(
         Text(
             text = stringResource(id = R.string.description_how_to_permit_app_usage, stringResource(R.string.app_name_short))
         )
-        Button(
-            colors = ButtonDefaults.buttonColors(),
-            onClick = onClick
-        ) {
+        Button(onClick = onClick) {
             Text(
                 text = stringResource(id = R.string.button_permit_app_usage),
                 fontSize = 16.sp
