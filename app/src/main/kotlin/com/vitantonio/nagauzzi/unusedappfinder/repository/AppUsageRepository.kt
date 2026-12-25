@@ -16,6 +16,11 @@ import javax.inject.Inject
 
 private const val VALID_TIMESTAMP_THRESHOLD = 946652400000L // 2000/01/01 00:00:00
 
+private data class PackageUsage(
+    val packageName: String,
+    val lastUsedTime: Long,
+)
+
 interface AppUsageRepository {
     fun get(): List<AppUsage>
 }
@@ -26,12 +31,12 @@ class AppUsageRepositoryImpl
         @param:ApplicationContext private val context: Context,
     ) : AppUsageRepository {
         override fun get(): List<AppUsage> {
-            val lastUsedTimes = getLastUsedTimes()
+            val packageUsages = getPackageUsages()
             val installedApps = getInstalledApps()
-            return createAppUsageList(installedApps, lastUsedTimes)
+            return createAppUsageList(installedApps, packageUsages)
         }
 
-        private fun getLastUsedTimes(): Map<String, Long> {
+        private fun getPackageUsages(): Map<String, PackageUsage> {
             val usageStatsManager = context.getSystemService(UsageStatsManager::class.java)
             val today = Instant.now()
             val to = today.resetTimeToEndOfDay()
@@ -50,7 +55,9 @@ class AppUsageRepositoryImpl
             return queryUsageStats
                 .filter { it.lastTimeUsed >= VALID_TIMESTAMP_THRESHOLD }
                 .groupBy { it.packageName }
-                .mapValues { (_, stats) -> stats.maxOf { it.lastTimeUsed } }
+                .mapValues { (packageName, stats) ->
+                    PackageUsage(packageName, stats.maxOf { it.lastTimeUsed })
+                }
         }
 
         private fun getInstalledApps(): List<ResolveInfo> {
@@ -62,7 +69,7 @@ class AppUsageRepositoryImpl
 
         private fun createAppUsageList(
             installedApps: List<ResolveInfo>,
-            lastUsedTimes: Map<String, Long>,
+            packageUsages: Map<String, PackageUsage>,
         ): List<AppUsage> {
             val packageManager = context.packageManager
             return installedApps.map { resolveInfo ->
@@ -73,7 +80,7 @@ class AppUsageRepositoryImpl
                         resolveInfo.activityInfo.packageName,
                         0
                     ).firstInstallTime,
-                    lastUsedTime = lastUsedTimes[resolveInfo.activityInfo.packageName] ?: 0,
+                    lastUsedTime = packageUsages[resolveInfo.activityInfo.packageName]?.lastUsedTime ?: 0,
                     enableUninstall = resolveInfo.activityInfo.applicationInfo.isUserApp()
                 )
             }
