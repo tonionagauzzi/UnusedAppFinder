@@ -44,6 +44,7 @@ android {
 }
 
 dependencies {
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.bundles.accompanist)
     implementation(libs.androidx.activity.compose)
@@ -58,7 +59,6 @@ dependencies {
     testImplementation(libs.junit4)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
-    implementation(libs.androidx.compose.ui.test.manifest)
 }
 android {
     namespace = "com.vitantonio.nagauzzi.unusedappfinder"
