@@ -4,7 +4,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.vitantonio.nagauzzi.unusedappfinder.model.AppUsage
 import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.ErrorAppUsageRepository
 import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.MockAppUsageRepository
-import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.MockPackageNameRepository
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -18,8 +17,7 @@ class GetFilteredAndSortedAppUsagesTest {
     fun test_success_with_filter_and_sort() = runTest {
         // Initialize
         val getFilteredAndSortedAppUsages = GetFilteredAndSortedAppUsages(
-            MockAppUsageRepository(),
-            MockPackageNameRepository()
+            MockAppUsageRepository()
         )
 
         // Input
@@ -42,8 +40,7 @@ class GetFilteredAndSortedAppUsagesTest {
     fun test_error() = runTest {
         // Initialize
         val getFilteredAndSortedAppUsages = GetFilteredAndSortedAppUsages(
-            ErrorAppUsageRepository(),
-            MockPackageNameRepository()
+            ErrorAppUsageRepository()
         )
 
         // Input

@@ -57,6 +57,7 @@ class AppUsageRepositoryImpl
             val packageManager = context.packageManager
             val mainIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
             return packageManager.queryIntentActivities(mainIntent, 0)
+                .filter { it.activityInfo.packageName != context.packageName }
         }
 
         private fun createAppUsageList(
