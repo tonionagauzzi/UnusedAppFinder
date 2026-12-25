@@ -66,7 +66,7 @@ This project follows Clean Architecture principles with MVVM pattern:
 
 ### Coding Conventions
 - Use English for code, Japanese for test names and comments
-- Always declare types explicitly, avoid `any`
+- Declare types explicitly when the initializer or body does not make them obvious; otherwise let the compiler infer them
 - Use PascalCase for classes, camelCase for variables/functions
 - Functions should be short (<20 instructions) with single purpose
 - Prefer Jetpack Compose over XML layouts for new UI
