@@ -3,11 +3,10 @@ package com.vitantonio.nagauzzi.unusedappfinder.view.composable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.performClick
-import junit.framework.TestCase.assertEquals
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -19,19 +18,19 @@ class HowToPermitAppUsageTest {
     val composeTestRule = createComposeRule()
 
     @Test
-    fun test_HowToPermitAppUsage() {
-        // Input
+    fun `権限の案内が表示されているとき、ボタンを押せば、押したことが1回伝わる`() {
+        // Given
         var clickCount = 0
         composeTestRule.setContent {
             HowToPermitAppUsage(onClick = { clickCount++ })
         }
+        val button = composeTestRule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+        button.assertIsDisplayed()
 
-        // Check Output
-        val matcher = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
-        val node = composeTestRule.onNode(matcher = matcher)
-        node.assertIsDisplayed()
-        node.assertHasClickAction()
-        node.performClick()
+        // When
+        button.performClick()
+
+        // Then
         assertEquals(1, clickCount)
     }
 }

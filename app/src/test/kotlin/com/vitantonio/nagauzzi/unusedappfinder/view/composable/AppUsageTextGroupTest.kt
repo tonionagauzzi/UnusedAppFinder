@@ -15,9 +15,11 @@ class AppUsageTextGroupTest {
     val composeTestRule = createComposeRule()
 
     @Test
-    fun test_AppUsageTextGroup() {
-        // Input
+    fun `アプリの情報を渡せば、名前と最終起動日とインストール日が表示される`() {
+        // Given
         val appName = "AppName"
+
+        // When
         composeTestRule.setContent {
             AppUsageTextGroup(
                 modifier = Modifier,
@@ -27,7 +29,7 @@ class AppUsageTextGroupTest {
             )
         }
 
-        // Check Output
+        // Then
         composeTestRule.onNodeWithText(appName).assertIsDisplayed()
         composeTestRule.onNodeWithText("2019/06/08").assertIsDisplayed()
         composeTestRule.onNodeWithText("2019/02/13").assertIsDisplayed()

@@ -20,9 +20,11 @@ class UnusedAppListTest {
     val composeTestRule = createComposeRule()
 
     @Test
-    fun test_UnusedAppStatelessList() {
-        // Input
+    fun `アプリの一覧を渡せば、すべてのアプリの名前と日付がタップできる状態で表示される`() {
+        // Given
         val appUsageList = AppUsageUiModel.dummyList()
+
+        // When
         composeTestRule.setContent {
             UnusedAppStatelessList(
                 modifier = Modifier,
@@ -31,7 +33,7 @@ class UnusedAppListTest {
             )
         }
 
-        // Check Output
+        // Then
         appUsageList.forEach {
             val node = composeTestRule.onNodeWithText(it.name)
             node.assertIsDisplayed()

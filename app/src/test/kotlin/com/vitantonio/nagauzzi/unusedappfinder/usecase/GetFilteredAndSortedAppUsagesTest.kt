@@ -1,52 +1,38 @@
 package com.vitantonio.nagauzzi.unusedappfinder.usecase
 
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.vitantonio.nagauzzi.unusedappfinder.model.AppUsage
 import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.ErrorAppUsageRepository
 import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.MockAppUsageRepository
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
-import org.junit.Test
-import org.junit.runner.RunWith
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.DisplayName
+import org.junit.jupiter.api.Test
 
-@RunWith(AndroidJUnit4::class)
 class GetFilteredAndSortedAppUsagesTest {
     @Test
-    fun test_success_with_filter_and_sort() = runTest {
-        // Initialize
-        val getFilteredAndSortedAppUsages = GetFilteredAndSortedAppUsages(
-            MockAppUsageRepository()
-        )
+    @DisplayName("アプリの一覧を取得できるとき、呼び出せば、最近使った順の一覧になる")
+    fun returnsAppUsagesSortedByMostRecentlyUsed() = runTest {
+        // Given
+        val getFilteredAndSortedAppUsages = GetFilteredAndSortedAppUsages(MockAppUsageRepository())
 
-        // Input
+        // When
         val result = getFilteredAndSortedAppUsages()
 
-        // Check output
-        assertTrue(result.isSuccess)
-        val appUsageList = result.getOrNull()
-        assertNotNull(appUsageList)
-
-        // フィルタリングとソートが適用された期待値を作成
-        val expectedAppUsageList = AppUsage.dummyList()
-            .sortedByDescending { appUsage ->
-                if (appUsage.lastUsedTime > 0) appUsage.lastUsedTime else appUsage.installedTime
-            }
-        assertEquals(expectedAppUsageList, appUsageList)
+        // Then
+        assertEquals(AppUsage.dummyList().reversed(), result.getOrThrow())
     }
 
     @Test
-    fun test_error() = runTest {
-        // Initialize
-        val getFilteredAndSortedAppUsages = GetFilteredAndSortedAppUsages(
-            ErrorAppUsageRepository()
-        )
+    @DisplayName("アプリの一覧の取得で例外が起きるとき、呼び出せば、失敗の結果になる")
+    fun returnsFailureWhenRepositoryThrows() = runTest {
+        // Given
+        val getFilteredAndSortedAppUsages = GetFilteredAndSortedAppUsages(ErrorAppUsageRepository())
 
-        // Input
+        // When
         val result = getFilteredAndSortedAppUsages()
 
-        // Check output
-        assertTrue(result.isFailure)
+        // Then
+        assertTrue(result.exceptionOrNull() is IllegalStateException)
     }
 }

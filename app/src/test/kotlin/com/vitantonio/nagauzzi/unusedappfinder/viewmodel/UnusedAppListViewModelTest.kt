@@ -1,92 +1,83 @@
+@file:OptIn(ExperimentalCoroutinesApi::class)
+
 package com.vitantonio.nagauzzi.unusedappfinder.viewmodel
 
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.vitantonio.nagauzzi.unusedappfinder.model.AppUsage
+import com.vitantonio.nagauzzi.unusedappfinder.repository.AppUsageRepository
 import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.ErrorAppUsageRepository
 import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.MockAppUsageRepository
 import com.vitantonio.nagauzzi.unusedappfinder.repository.mock.ProhibitedAppUsageRepository
+import com.vitantonio.nagauzzi.unusedappfinder.testing.MainDispatcherExtension
 import com.vitantonio.nagauzzi.unusedappfinder.usecase.GetFilteredAndSortedAppUsages
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
-import org.junit.runner.RunWith
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.DisplayName
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.extension.ExtendWith
 
-@RunWith(AndroidJUnit4::class)
+@ExtendWith(MainDispatcherExtension::class)
 class UnusedAppListViewModelTest {
     @Test
-    fun test_sort_app_usage_list() = runTest {
-        // Initialize
-        val viewModel = UnusedAppListViewModel(
-            GetFilteredAndSortedAppUsages(
-                MockAppUsageRepository()
-            )
-        )
+    @DisplayName("アプリの一覧を取得できるとき、読み込めば、最近使った順の一覧になる")
+    fun showsAppUsagesSortedByMostRecentlyUsed() = runTest {
+        // Given
+        val viewModel = createViewModel(MockAppUsageRepository())
 
-        // Input
+        // When
         viewModel.reload()
+        runCurrent()
 
-        // Check output
-        val expectedAppUsageList = AppUsage.dummyList().sortedByDescending {
-            it.lastUsedTime
-        }
-        val appUsageList = viewModel.appUsageList.first()
-        assertEquals(expectedAppUsageList, appUsageList)
+        // Then
+        assertEquals(AppUsage.dummyList().reversed(), viewModel.appUsageList.value)
     }
 
     @Test
-    fun test_request_permissions() = runTest {
-        // Initialize
-        val viewModel = UnusedAppListViewModel(
-            GetFilteredAndSortedAppUsages(
-                ProhibitedAppUsageRepository()
-            )
-        )
+    @DisplayName("使用状況へのアクセスが許可されていないとき、読み込めば、許可を求める状態になる")
+    fun requestsPermissionWhenUsageAccessIsProhibited() = runTest {
+        // Given
+        val viewModel = createViewModel(ProhibitedAppUsageRepository())
 
-        // Input
+        // When
         viewModel.reload()
+        runCurrent()
 
-        // Check output
-        val isRequestedPermissions = viewModel.requestingPermission.first()
-        assertTrue(isRequestedPermissions)
+        // Then
+        assertTrue(viewModel.requestingPermission.value)
     }
 
     @Test
-    fun test_other_errors() = runTest {
-        // Initialize
-        val viewModel = UnusedAppListViewModel(
-            GetFilteredAndSortedAppUsages(
-                ErrorAppUsageRepository()
-            )
-        )
+    @DisplayName("権限と関係のない例外が起きるとき、読み込んでも、許可を求める状態にならない")
+    fun doesNotRequestPermissionOnOtherErrors() = runTest {
+        // Given
+        val viewModel = createViewModel(ErrorAppUsageRepository())
 
-        // Input
+        // When
         viewModel.reload()
+        runCurrent()
 
-        // Check output
-        val isRequestedPermissions = viewModel.requestingPermission.first()
-        assertFalse(isRequestedPermissions)
+        // Then
+        assertFalse(viewModel.requestingPermission.value)
     }
 
     @Test
-    fun test_isReloading_initial_and_final_state() = runTest {
-        // Initialize
-        val viewModel = UnusedAppListViewModel(
-            GetFilteredAndSortedAppUsages(
-                MockAppUsageRepository()
-            )
-        )
-
-        // Check initial state: 初期状態はfalseであることを確認
+    @DisplayName("読み込み中でないとき、読み込みが終われば、読み込み中でない状態に戻る")
+    fun isNotReloadingBeforeAndAfterReload() = runTest {
+        // Given
+        val viewModel = createViewModel(MockAppUsageRepository())
         assertFalse(viewModel.isReloading.value)
 
-        // Input: reload()を実行して完了を待つ
+        // When
         viewModel.reload()
-        viewModel.appUsageList.first() // reload()の完了を待つ
+        runCurrent()
 
-        // Check completed state: 完了後はfalseに戻ることを確認
+        // Then
         assertFalse(viewModel.isReloading.value)
     }
 }
+
+private fun createViewModel(repository: AppUsageRepository): UnusedAppListViewModel =
+    UnusedAppListViewModel(GetFilteredAndSortedAppUsages(repository))
