@@ -1,30 +1,28 @@
 package com.vitantonio.nagauzzi.unusedappfinder.view.composable
 
 import android.content.Context
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.v2.runComposeUiTest
 import com.vitantonio.nagauzzi.unusedappfinder.R
-import org.junit.Assert.assertEquals
-import org.junit.Rule
-import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.DisplayName
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.extension.ExtendWith
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.junit.jupiter.RobolectricExtension
 
-@RunWith(RobolectricTestRunner::class)
+@ExtendWith(RobolectricExtension::class)
 class UnusedAppDropdownMenuTest {
-    @get:Rule
-    val composeTestRule = createComposeRule()
-
     @Test
-    fun `メニューが開いているとき、項目を押せば、押した項目の処理が呼ばれてメニューを閉じる通知が届く`() {
+    @DisplayName("メニューが開いているとき、項目を押せば、押した項目の処理が呼ばれてメニューを閉じる通知が届く")
+    fun notifiesClickedItemAndDismissal() = runComposeUiTest {
         // Given
         val context: Context = RuntimeEnvironment.getApplication()
         var clickAboutThisAppCount = 0
         var clickOpenSourceLicensesCount = 0
         var dismissCount = 0
-        composeTestRule.setContent {
+        setContent {
             UnusedAppDropdownMenu(
                 isMenuExpanded = true,
                 onClickAboutThisApp = { clickAboutThisAppCount++ },
@@ -34,7 +32,7 @@ class UnusedAppDropdownMenuTest {
         }
 
         // When
-        composeTestRule.onNodeWithText(context.getString(R.string.label_about)).performClick()
+        onNodeWithText(context.getString(R.string.label_about)).performClick()
 
         // Then
         assertEquals(1, clickAboutThisAppCount)
@@ -42,7 +40,7 @@ class UnusedAppDropdownMenuTest {
         assertEquals(1, dismissCount)
 
         // When
-        composeTestRule.onNodeWithText(context.getString(R.string.label_oss_license)).performClick()
+        onNodeWithText(context.getString(R.string.label_oss_license)).performClick()
 
         // Then
         assertEquals(1, clickAboutThisAppCount)
