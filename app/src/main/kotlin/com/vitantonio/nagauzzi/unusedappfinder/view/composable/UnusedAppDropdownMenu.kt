@@ -2,7 +2,6 @@ package com.vitantonio.nagauzzi.unusedappfinder.view.composable
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
@@ -13,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
+import androidx.core.net.toUri
 import com.google.android.gms.oss.licenses.v2.OssLicensesMenuActivity
 import com.vitantonio.nagauzzi.unusedappfinder.R
 
@@ -23,11 +23,8 @@ fun UnusedAppDropdownMenu(
     isMenuExpanded: Boolean,
     onClickAboutThisApp: () -> Unit = {
         context.startActivity(
-            Intent().apply {
-                action = Intent.ACTION_VIEW
-                data = Uri.parse("market://details?id=${context.packageName}")
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            }
+            Intent(Intent.ACTION_VIEW, "market://details?id=${context.packageName}".toUri())
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
     },
     onClickOpenSourceLicenses: () -> Unit = {
