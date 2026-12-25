@@ -15,11 +15,9 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vitantonio.nagauzzi.unusedappfinder.R
-import com.vitantonio.nagauzzi.unusedappfinder.extension.asEpochMilli
 import com.vitantonio.nagauzzi.unusedappfinder.extension.getString
 import com.vitantonio.nagauzzi.unusedappfinder.view.theme.UnusedAppListTheme
-
-private const val DATE_PATTERN = "yyyy/MM/dd"
+import java.time.Instant
 
 @Composable
 fun AppUsageTextGroup(
@@ -41,7 +39,7 @@ fun AppUsageTextGroup(
     )
     AppUsageText(
         modifier = modifier,
-        text = lastUsedTime?.asEpochMilli()?.getString(DATE_PATTERN) ?: stringResource(R.string.label_unknown)
+        text = lastUsedTime?.let { formatDate(it) } ?: stringResource(R.string.label_unknown)
     )
     AppUsageText(
         modifier = modifier,
@@ -51,7 +49,7 @@ fun AppUsageTextGroup(
     AppUsageText(
         modifier = modifier,
         innerModifier = Modifier.padding(bottom = 12.dp),
-        text = installedTime.asEpochMilli().getString(DATE_PATTERN)
+        text = formatDate(installedTime)
     )
 }
 
@@ -72,6 +70,10 @@ private fun AppUsageText(
         textAlign = TextAlign.Center
     )
 }
+
+@Composable
+private fun formatDate(epochMilli: Long): String =
+    Instant.ofEpochMilli(epochMilli).getString(stringResource(R.string.format_date))
 
 @Preview(showBackground = true)
 @Composable

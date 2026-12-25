@@ -8,7 +8,6 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import com.vitantonio.nagauzzi.unusedappfinder.R
-import com.vitantonio.nagauzzi.unusedappfinder.extension.asEpochMilli
 import com.vitantonio.nagauzzi.unusedappfinder.extension.getString
 import com.vitantonio.nagauzzi.unusedappfinder.view.model.AppUsageUiModel
 import org.junit.Rule
@@ -16,6 +15,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import java.time.Instant
 
 @RunWith(RobolectricTestRunner::class)
 class UnusedAppListTest {
@@ -26,6 +26,7 @@ class UnusedAppListTest {
     fun `アプリの一覧を渡せば、すべてのアプリの名前と日付がタップできる状態で表示される`() {
         // Given
         val context: Context = RuntimeEnvironment.getApplication()
+        val datePattern = context.getString(R.string.format_date)
         val appUsageList = AppUsageUiModel.dummyList()
 
         // When
@@ -43,9 +44,10 @@ class UnusedAppListTest {
             node.assertIsDisplayed()
             node.assertTextContains(it.name)
             node.assertTextContains(
-                it.lastUsedTime?.asEpochMilli()?.getString("yyyy/MM/dd") ?: context.getString(R.string.label_unknown)
+                it.lastUsedTime?.let(Instant::ofEpochMilli)?.getString(datePattern)
+                    ?: context.getString(R.string.label_unknown)
             )
-            node.assertTextContains(it.installedTime.asEpochMilli().getString("yyyy/MM/dd"))
+            node.assertTextContains(Instant.ofEpochMilli(it.installedTime).getString(datePattern))
             node.assertHasClickAction()
         }
     }

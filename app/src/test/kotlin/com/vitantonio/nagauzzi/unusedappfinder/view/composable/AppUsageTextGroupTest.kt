@@ -11,6 +11,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 class AppUsageTextGroupTest {
@@ -18,22 +19,39 @@ class AppUsageTextGroupTest {
     val composeTestRule = createComposeRule()
 
     @Test
-    fun `アプリの情報を渡せば、名前と最終起動日とインストール日が表示される`() {
-        // Given
-        val appName = "AppName"
-
+    @Config(qualifiers = "en")
+    fun `端末の言語が英語のとき、アプリの情報を渡せば、名前と英語の書式の日付が表示される`() {
         // When
         composeTestRule.setContent {
             AppUsageTextGroup(
                 modifier = Modifier,
-                name = appName,
+                name = "AppName",
                 lastUsedTime = 1560000000000L, // 2019/06/08 22:20:00 (JST)
                 installedTime = 1550000000000L // 2019/02/13 04:33:20 (JST)
             )
         }
 
         // Then
-        composeTestRule.onNodeWithText(appName).assertIsDisplayed()
+        composeTestRule.onNodeWithText("AppName").assertIsDisplayed()
+        composeTestRule.onNodeWithText("08 Jun 2019").assertIsDisplayed()
+        composeTestRule.onNodeWithText("13 Feb 2019").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "ja")
+    fun `端末の言語が日本語のとき、アプリの情報を渡せば、名前と日本語の書式の日付が表示される`() {
+        // When
+        composeTestRule.setContent {
+            AppUsageTextGroup(
+                modifier = Modifier,
+                name = "AppName",
+                lastUsedTime = 1560000000000L, // 2019/06/08 22:20:00 (JST)
+                installedTime = 1550000000000L // 2019/02/13 04:33:20 (JST)
+            )
+        }
+
+        // Then
+        composeTestRule.onNodeWithText("AppName").assertIsDisplayed()
         composeTestRule.onNodeWithText("2019/06/08").assertIsDisplayed()
         composeTestRule.onNodeWithText("2019/02/13").assertIsDisplayed()
     }
