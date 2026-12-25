@@ -8,7 +8,3 @@ plugins {
     alias(libs.plugins.ksp.gradle.plugin) apply false
     alias(libs.plugins.ktlint.plugin) apply false
 }
-
-tasks.register<Delete>("clean").configure {
-    delete(rootProject.layout.buildDirectory)
-}
