@@ -61,6 +61,7 @@ dependencies {
     ksp(libs.hilt.compiler)
     screenshotTestImplementation(libs.androidx.compose.ui.tooling)
     screenshotTestImplementation(libs.screenshot.validation.api)
+    screenshotTestRuntimeOnly(libs.androidx.compose.animation.core)
     testImplementation(libs.androidx.compose.ui.test)
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
