@@ -82,7 +82,7 @@ class AppUsageRepositoryImpl
                         resolveInfo.activityInfo.packageName,
                         0
                     ).firstInstallTime,
-                    lastUsedTime = packageUsages[resolveInfo.activityInfo.packageName]?.lastUsedTime ?: 0,
+                    lastUsedTime = packageUsages[resolveInfo.activityInfo.packageName]?.lastUsedTime,
                     enableUninstall = resolveInfo.activityInfo.applicationInfo.isUserApp()
                 )
             }

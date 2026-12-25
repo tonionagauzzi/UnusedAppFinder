@@ -25,7 +25,7 @@ private const val DATE_PATTERN = "yyyy/MM/dd"
 fun AppUsageTextGroup(
     modifier: Modifier,
     name: String,
-    lastUsedTime: Long,
+    lastUsedTime: Long?,
     installedTime: Long,
 ) {
     AppUsageText(
@@ -41,7 +41,7 @@ fun AppUsageTextGroup(
     )
     AppUsageText(
         modifier = modifier,
-        text = lastUsedTime.asEpochMilli().getString(DATE_PATTERN)
+        text = lastUsedTime?.asEpochMilli()?.getString(DATE_PATTERN) ?: stringResource(R.string.label_unknown)
     )
     AppUsageText(
         modifier = modifier,

@@ -29,7 +29,7 @@ class UnusedAppListViewModelTest {
     @DisplayName("アプリの一覧を取得できるとき、読み込めば、最近使った順の一覧になる")
     fun showsAppUsagesSortedByMostRecentlyUsed() = runTest {
         // Given
-        val viewModel = createViewModel(MockAppUsageRepository())
+        val viewModel = createViewModel(MockAppUsageRepository(AppUsage.dummyList()))
 
         // When
         viewModel.reload()

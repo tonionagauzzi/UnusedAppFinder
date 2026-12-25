@@ -4,7 +4,7 @@ data class AppUsage(
     val name: String,
     val packageName: String,
     val installedTime: Long,
-    val lastUsedTime: Long,
+    val lastUsedTime: Long?,
     val enableUninstall: Boolean,
 ) {
     companion object {
@@ -13,7 +13,7 @@ data class AppUsage(
                 name = "name$index",
                 packageName = "packageName$index",
                 installedTime = index * 86400000L,
-                lastUsedTime = index * 86400000L,
+                lastUsedTime = if (index == 0) null else index * 86400000L,
                 enableUninstall = true
             )
         }
