@@ -70,9 +70,3 @@ dependencies {
     testImplementation(libs.robolectric.junit.platform)
     testRuntimeOnly(libs.junit.platform.launcher)
 }
-
-tasks.withType<Test> {
-    if (name.contains("ScreenshotTest")) {
-        failOnNoDiscoveredTests = false
-    }
-}
