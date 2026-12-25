@@ -11,12 +11,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vitantonio.nagauzzi.unusedappfinder.R
 import com.vitantonio.nagauzzi.unusedappfinder.extension.asEpochMilli
 import com.vitantonio.nagauzzi.unusedappfinder.extension.getString
 import com.vitantonio.nagauzzi.unusedappfinder.view.theme.UnusedAppListTheme
+
+private const val DATE_PATTERN = "yyyy/MM/dd"
 
 @Composable
 fun AppUsageTextGroup(
@@ -25,47 +28,47 @@ fun AppUsageTextGroup(
     lastUsedTime: Long,
     installedTime: Long,
 ) {
-    Text(
-        modifier = modifier
-            .width(128.dp)
-            .padding(top = 4.dp, bottom = 4.dp),
+    AppUsageText(
+        modifier = modifier,
+        innerModifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
         fontSize = 16.sp,
-        maxLines = 1,
-        text = name,
-        textAlign = TextAlign.Center
+        text = name
     )
+    AppUsageText(
+        modifier = modifier,
+        innerModifier = Modifier.padding(top = 2.dp),
+        text = stringResource(R.string.label_last_used_date) + stringResource(R.string.label_separator)
+    )
+    AppUsageText(
+        modifier = modifier,
+        text = lastUsedTime.asEpochMilli().getString(DATE_PATTERN)
+    )
+    AppUsageText(
+        modifier = modifier,
+        innerModifier = Modifier.padding(top = 2.dp),
+        text = stringResource(R.string.label_installed_date) + stringResource(R.string.label_separator)
+    )
+    AppUsageText(
+        modifier = modifier,
+        innerModifier = Modifier.padding(bottom = 12.dp),
+        text = installedTime.asEpochMilli().getString(DATE_PATTERN)
+    )
+}
+
+@Composable
+private fun AppUsageText(
+    modifier: Modifier,
+    innerModifier: Modifier = Modifier,
+    fontSize: TextUnit = 12.sp,
+    text: String,
+) {
     Text(
         modifier = modifier
             .width(128.dp)
-            .padding(top = 2.dp),
-        fontSize = 12.sp,
+            .then(innerModifier),
+        fontSize = fontSize,
         maxLines = 1,
-        text = stringResource(R.string.label_last_used_date) + stringResource(R.string.label_separator),
-        textAlign = TextAlign.Center
-    )
-    Text(
-        modifier = modifier.width(128.dp),
-        fontSize = 12.sp,
-        maxLines = 1,
-        text = lastUsedTime.asEpochMilli().getString("yyyy/MM/dd"),
-        textAlign = TextAlign.Center
-    )
-    Text(
-        modifier = modifier
-            .width(128.dp)
-            .padding(top = 2.dp),
-        fontSize = 12.sp,
-        maxLines = 1,
-        text = stringResource(R.string.label_installed_date) + stringResource(R.string.label_separator),
-        textAlign = TextAlign.Center
-    )
-    Text(
-        modifier = modifier
-            .width(128.dp)
-            .padding(bottom = 12.dp),
-        fontSize = 12.sp,
-        maxLines = 1,
-        text = installedTime.asEpochMilli().getString("yyyy/MM/dd"),
+        text = text,
         textAlign = TextAlign.Center
     )
 }
