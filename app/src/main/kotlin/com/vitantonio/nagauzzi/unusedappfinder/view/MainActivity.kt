@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
-import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -28,33 +26,22 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             UnusedAppListTheme {
-                val modifier = Modifier
-
                 Scaffold(
-                    modifier = modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize(),
                     topBar = {
-                        UnusedAppTopBar(
-                            modifier = modifier
-                        )
+                        UnusedAppTopBar()
                     }
                 ) { contentPadding ->
-                    val pullToRefreshState = rememberPullToRefreshState()
                     val isReloading by unusedAppListViewModel.isReloading.collectAsStateWithLifecycle()
 
-                    LaunchedEffect(isReloading) {
-                        if (!isReloading && pullToRefreshState.isAnimating) {
-                            pullToRefreshState.animateToHidden()
-                        }
-                    }
-
                     PullToRefreshBox(
-                        modifier = modifier.padding(contentPadding),
+                        modifier = Modifier.padding(contentPadding),
                         isRefreshing = isReloading,
                         onRefresh = {
                             unusedAppListViewModel.reload()
                         }
                     ) {
-                        UnusedAppRoot(modifier = modifier.fillMaxSize())
+                        UnusedAppRoot(modifier = Modifier.fillMaxSize())
                     }
                 }
             }
