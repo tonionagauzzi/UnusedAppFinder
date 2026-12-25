@@ -45,5 +45,4 @@ ktlint-plugin = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-pl
 screenshot = { id = "com.android.compose.screenshot", version.ref = "screenshot"}
 
 [bundles]
-accompanist = ["accompanist-drawablepainter"]
 compose = ["androidx-compose-material3", "androidx-compose-ui", "androidx-compose-ui-tooling-preview"]

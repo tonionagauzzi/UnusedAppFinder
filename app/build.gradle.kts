@@ -10,6 +10,7 @@ plugins {
 
 @Suppress("UnstableApiUsage")
 android {
+    namespace = "com.vitantonio.nagauzzi.unusedappfinder"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
@@ -46,7 +47,7 @@ android {
 dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
-    implementation(libs.bundles.accompanist)
+    implementation(libs.accompanist.drawablepainter)
     implementation(libs.androidx.activity.compose)
     implementation(libs.bundles.compose)
     implementation(libs.androidx.core.ktx)
@@ -59,9 +60,6 @@ dependencies {
     testImplementation(libs.junit4)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
-}
-android {
-    namespace = "com.vitantonio.nagauzzi.unusedappfinder"
 }
 
 tasks.withType<Test> {
